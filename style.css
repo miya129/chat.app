@@ -1,0 +1,302 @@
+/* 全体の余白をリセットする */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Segoe UI", sans-serif;
+  background-color: #f3f5f8; /* 薄いグレー */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh; /* 画面いっぱいの高さ */
+}
+
+/* これをJSでつけたり消したりして画面を切り替える */
+.hidden {
+  display: none !important;
+}
+
+
+/* ログイン画面のデザイン */
+.login-screen {
+  width: 100%;
+    height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 380px;
+  background-color: #ffffff;
+  padding: 44px 32px;
+  border-radius: 20px; /* 角を丸くする */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); /* 影をつける */
+  text-align: center;
+}
+
+.app-logo {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 18px;
+  background-color: #eef4ff;
+  border-radius: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 30px;
+}
+
+.login-title {
+  font-size: 24px;
+  color: #1f2937;
+  margin-bottom: 10px;
+}
+
+.login-subtitle {
+  font-size: 13px;
+  color: #6b7280;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+/* Googleボタン */
+.google-btn {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 20px;
+  background-color: #ffffff;
+  color: #3c4043;
+  font-size: 15px;
+  font-weight: bold;
+  border: 1px solid #dadce0;
+  border-radius: 999px; /* 大きくすると丸いボタンになる */
+  cursor: pointer;
+}
+
+/* マウスを乗せたとき少し色を変える */
+.google-btn:hover {
+  background-color: #f8f9fa;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.google-btn:active {
+  background-color: #f1f3f4;
+}
+
+
+/* チャット画面（LINE風の見た目） */
+.chat-app {
+  width: 100%;
+  max-width: 480px; /* スマホくらいの横幅にする */
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: #7494c0; /* 写真を選んでないときの背景色 */
+  background-size: cover; /* 選んだ写真を画面いっぱいに広げる設定 */
+  background-position: center; /* 写真の真ん中を中心に表示する */
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.12);
+}
+
+.chat-header {
+  background-color: #273246;
+  color: white;
+  padding: 12px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* 丸いアイコン画像 */
+.header-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%; /* 50%で丸くなる */
+  object-fit: cover;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.header-name {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* ヘッダー右側のボタンを横並びにする */
+.header-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+/* 背景ボタンとログアウトボタンの共通デザイン */
+.header-btn {
+  background-color: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.header-btn:hover {
+  background-color: rgba(255, 255, 255, 0.25);
+}
+
+/* メッセージが並ぶ場所 */
+.chat-messages {
+  flex: 1;
+  list-style: none; /* 黒い点を消す */
+  padding: 16px;
+  overflow-y: auto; /* メッセージが増えたらスクロールできるようにする */
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.message-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: 82%;
+}
+
+/* 自分のメッセージは右寄せにする */
+.message-item.me {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+/* 相手のメッセージは左寄せ */
+.message-item.other {
+  align-self: flex-start;
+}
+
+.msg-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  background-color: #ffffff;
+}
+
+.msg-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.message-item.me .msg-body {
+  align-items: flex-end;
+}
+
+.sender-name {
+  font-size: 11px;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5); /* 背景が白い写真でも名前が読めるように影をつける */
+  margin-bottom: 3px;
+  padding: 0 4px;
+}
+
+.bubble-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.message-item.me .bubble-row {
+  flex-direction: row-reverse;
+}
+
+/* 吹き出しの見た目 */
+.bubble {
+  padding: 9px 13px;
+  border-radius: 16px;
+  font-size: 14px;
+  line-height: 1.45;
+  word-break: break-word; /* 長い文字がはみ出ないようにする */
+  white-space: pre-wrap;
+}
+
+/* 自分の吹き出し（緑） */
+.message-item.me .bubble {
+  background-color: #8de055;
+  color: #111111;
+  border-top-right-radius: 4px;
+}
+
+/* 相手の吹き出し（白） */
+.message-item.other .bubble {
+  background-color: #ffffff;
+  color: #111111;
+  border-top-left-radius: 4px;
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.time {
+  font-size: 10px;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5); /* 写真の上でも時間が見えるように影をつける */
+  white-space: nowrap;
+}
+
+/* 削除ボタン */
+.delete-btn {
+  background: none;
+  border: none;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  font-size: 11px;
+  cursor: pointer;
+}
+.delete-btn:hover {
+  color: #ff6b6b; /* ホバーで赤くする */
+}
+
+/* 下の入力欄のエリア */
+.chat-input-area {
+  display: flex;
+  gap: 8px;
+  padding: 10px;
+  background-color: #ffffff;
+}
+
+#text {
+  flex: 1;
+  padding: 10px 14px;
+  border: 1px solid #cccccc;
+  border-radius: 20px;
+  font-size: 14px;
+  outline: none;
+}
+#text:focus {
+  border-color: #06c755;
+}
+
+#send {
+  padding: 0 18px;
+  background-color: #06c755; /* 緑色 */
+  color: #ffffff;
+  border: none;
+  border-radius: 20px;
+  font-weight: bold;
+  cursor: pointer;
+}
